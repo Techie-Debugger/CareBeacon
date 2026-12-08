@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Testing & Reports
+/coverage
+/playwright-report
+/test-results
+/.stryker-tmp
+/reports
+
+# Local env files
+.env
+.env*.local
+!.env.example
+
+# Misc
+.DS_Store
+*.pem
+npm-debug.log*
+.tsbuildinfo
+*.tsbuildinfo
+next-env.d.ts
