@@ -6,6 +6,7 @@ import { detectImmediateRedFlags } from '@/domain/policies/emergency-prescreen';
 import { MAX_INPUT_TEXT_LENGTH } from '@/shared/validation/triage-input-schema';
 import { SYNTHETIC_DEMO_SCENARIOS, type DemoScenario } from './demo-scenarios';
 
+/** ScenarioSelector exported symbol. */
 export function ScenarioSelector(props: { readonly onSelect: (scenario: DemoScenario) => void }) {
   return (
     <fieldset className="space-y-2">
@@ -31,6 +32,7 @@ export function ScenarioSelector(props: { readonly onSelect: (scenario: DemoScen
   );
 }
 
+/** LocalEmergencyNotice exported symbol. */
 export function LocalEmergencyNotice(props: { readonly narrative: string }) {
   const preScreen = useMemo(() => detectImmediateRedFlags(props.narrative), [props.narrative]);
   if (!preScreen.hasCriticalRedFlag) {
@@ -56,6 +58,7 @@ export function LocalEmergencyNotice(props: { readonly narrative: string }) {
   );
 }
 
+/** NarrativeTextField exported symbol. */
 export function NarrativeTextField(props: {
   readonly rawText: string;
   readonly onChangeText: (next: string) => void;
@@ -85,6 +88,7 @@ export function NarrativeTextField(props: {
   );
 }
 
+/** LocationHintField exported symbol. */
 export function LocationHintField(props: {
   readonly locationHint: string;
   readonly onChangeLocation: (next: string) => void;
@@ -131,6 +135,7 @@ function SubmitActionButton(props: { readonly isLoading: boolean; readonly disab
   );
 }
 
+/** TriageFormActions exported symbol. */
 export function TriageFormActions(props: {
   readonly isLoading: boolean;
   readonly hasAnyContent: boolean;

@@ -12,6 +12,7 @@ import {
 } from './TriageFormSections';
 import { VoiceInputControl } from './VoiceInputControl';
 
+/** TriageFormValues exported symbol. */
 export interface TriageFormValues {
   readonly rawText: string;
   readonly voiceTranscript: string;
@@ -20,6 +21,7 @@ export interface TriageFormValues {
   readonly isSyntheticDemo: boolean;
 }
 
+/** TriageInputFormProps exported symbol. */
 export interface TriageInputFormProps {
   readonly values: TriageFormValues;
   readonly isLoading: boolean;
@@ -137,6 +139,7 @@ function TriageFormBody(props: TriageInputFormProps) {
   );
 }
 
+/** TriageInputForm exported symbol. */
 export function TriageInputForm(props: TriageInputFormProps) {
   return (
     <section

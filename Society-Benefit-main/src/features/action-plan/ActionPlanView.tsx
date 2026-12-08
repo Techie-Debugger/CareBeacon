@@ -88,6 +88,7 @@ function toggleIdInList(list: readonly string[], id: string): string[] {
   return list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
 }
 
+/** ActionPlanView exported symbol. */
 export function ActionPlanView(props: {
   readonly plan: VerifiedActionPlan;
   readonly isLoading: boolean;

@@ -39,7 +39,7 @@ function AttachmentListItem(props: {
           props.onRemove(attachment.id);
         }}
         aria-label={`Remove attachment ${attachment.fileName}`}
-        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md text-slate-300 hover:bg-slate-200 hover:text-rose-300"
+        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md text-slate-300 hover:bg-slate-800 hover:text-rose-300"
       >
         <Trash2 className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -109,6 +109,7 @@ function AttachmentList(props: {
   );
 }
 
+/** AttachmentDropzone exported symbol. */
 export function AttachmentDropzone(props: {
   readonly attachments: readonly ClientAttachmentDraft[];
   readonly onAddAttachment: (draft: ClientAttachmentDraft) => void;

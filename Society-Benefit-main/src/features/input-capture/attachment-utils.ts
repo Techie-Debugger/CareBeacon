@@ -5,13 +5,14 @@ import {
 } from '@/shared/validation/file-signature';
 import type { TriageAttachment } from '@/shared/validation/triage-input-schema';
 
+/** ClientAttachmentDraft exported symbol. */
 export interface ClientAttachmentDraft extends TriageAttachment {
   readonly sizeBytes: number;
   readonly previewUrl?: string;
 }
 
 function isSupportedMimeType(mime: string): mime is SupportedMimeType {
-  return (SUPPORTED_MIME_TYPES as readonly string[]).includes(mime);
+  return SUPPORTED_MIME_TYPES.some((allowed) => allowed === mime);
 }
 
 function readFileAsBase64(file: File): Promise<string> {
@@ -29,6 +30,7 @@ function readFileAsBase64(file: File): Promise<string> {
   });
 }
 
+/** convertFileToDraft exported symbol. */
 export async function convertFileToDraft(file: File): Promise<ClientAttachmentDraft> {
   if (!isSupportedMimeType(file.type)) {
     throw new Error(

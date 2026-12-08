@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 
+/** metadata exported symbol. */
 export const metadata: Metadata = {
   title: 'CareBeacon — Unstructured-to-Verified Action Triage',
   description:
     'Gemini-powered societal triage bridge converting messy medical, weather, hazard, and civic inputs into evidence-verified, safe actions.',
 };
 
+/** RootLayout exported symbol. */
 export default function RootLayout({ children }: { readonly children: ReactNode }) {
   return (
     <html lang="en" className="dark">

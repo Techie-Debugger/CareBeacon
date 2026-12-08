@@ -113,12 +113,24 @@ describe('Triage API integration', () => {
         headers: {
           'content-type': 'application/json',
           origin: 'https://evil.example.com',
-          host: 'localhost:3000',
+          host: 'evil.example.com',
         },
         body: JSON.stringify({ rawText: 'Hello' }),
       }),
     );
     expect(corsRes.status).toBe(403);
+
+    const crossSiteRes = await triagePost(
+      new Request('http://localhost:3000/api/triage', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'sec-fetch-site': 'cross-site',
+        },
+        body: JSON.stringify({ rawText: 'Hello' }),
+      }),
+    );
+    expect(crossSiteRes.status).toBe(403);
 
     const emptyRes = await triagePost(
       new Request('http://localhost:3000/api/triage', {

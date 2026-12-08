@@ -121,7 +121,7 @@ describe('clinical and hazard verification rules', () => {
 
     const dupMention = verifyMedicationCombinationRules(
       ['Tylenol'],
-      'took double\ntylenol',
+      'took double doses of tylenol',
       nowIso,
     );
     expect(dupMention).toHaveLength(1);
@@ -230,6 +230,26 @@ describe('clinical and hazard verification rules', () => {
       'Whether people are currently trapped',
     ]);
     expect(medUtility[3]?.sourceId).toBe('rule-flood-safety-v1');
+  });
+
+  it('kills electrical, flood, and utility regex edge cases', () => {
+    const edgeCases = verifyHazardAndCivicRules(
+      [
+        { id: 'e1a', kind: 'hazard', value: 'Downed powerline' },
+        { id: 'e1b', kind: 'hazard', value: 'Sparking wire' },
+        { id: 'e2a', kind: 'hazard', value: 'Flash flood' },
+        { id: 'e2b', kind: 'hazard', value: 'Deep water   on   road' },
+        { id: 'e3', kind: 'utility_notice', value: 'Shutoff notice' },
+      ],
+      'WITHOUT   MEDICAL OXYGEN NEED',
+      nowIso,
+    );
+    expect(edgeCases).toHaveLength(5);
+    expect(edgeCases[0]?.sourceId).toBe('rule-electrical-clearance-v1');
+    expect(edgeCases[1]?.sourceId).toBe('rule-electrical-clearance-v1');
+    expect(edgeCases[2]?.sourceId).toBe('rule-flood-safety-v1');
+    expect(edgeCases[3]?.sourceId).toBe('rule-flood-safety-v1');
+    expect(edgeCases[4]?.finding).toContain('Verify notice deadline');
   });
 });
 

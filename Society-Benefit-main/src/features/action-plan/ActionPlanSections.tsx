@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { VerifiedActionPlan } from '@/shared/validation/triage-plan-schema';
 import { RiskBadge } from './RiskBadge';
 
+/** PlanDisclosures exported symbol. */
 export function PlanDisclosures(props: { readonly plan: VerifiedActionPlan }) {
   return (
     <div className="space-y-2">
@@ -27,6 +28,7 @@ export function PlanDisclosures(props: { readonly plan: VerifiedActionPlan }) {
   );
 }
 
+/** SafetyBannerCard exported symbol. */
 export function SafetyBannerCard(props: {
   readonly banner: VerifiedActionPlan['immediateSafetyBanner'];
 }) {
@@ -56,6 +58,7 @@ export function SafetyBannerCard(props: {
   );
 }
 
+/** SummaryCard exported symbol. */
 export function SummaryCard(props: { readonly plan: VerifiedActionPlan }) {
   return (
     <section
@@ -82,6 +85,7 @@ export function SummaryCard(props: { readonly plan: VerifiedActionPlan }) {
   );
 }
 
+/** ClarifyForm exported symbol. */
 export function ClarifyForm(props: {
   readonly isLoading: boolean;
   readonly onClarify: (clarifications: string) => void;
@@ -126,6 +130,7 @@ export function ClarifyForm(props: {
   );
 }
 
+/** LimitationsCard exported symbol. */
 export function LimitationsCard(props: { readonly plan: VerifiedActionPlan }) {
   return (
     <section

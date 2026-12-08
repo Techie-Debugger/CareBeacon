@@ -38,6 +38,7 @@ const RISK_STYLES: Readonly<
   },
 };
 
+/** RiskBadge exported symbol. */
 export function RiskBadge(props: { readonly level: RiskLevel }) {
   const style = RISK_STYLES[props.level];
   const IconComponent = style.Icon;

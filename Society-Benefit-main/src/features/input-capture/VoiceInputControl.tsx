@@ -181,6 +181,7 @@ function useVoiceDictation(transcript: string, onTranscriptChange: (next: string
   return { isListening, statusMessage, speechSupported, toggleListening };
 }
 
+/** VoiceInputControl exported symbol. */
 export function VoiceInputControl(props: {
   readonly transcript: string;
   readonly onTranscriptChange: (next: string) => void;

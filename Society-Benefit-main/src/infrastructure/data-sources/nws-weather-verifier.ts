@@ -1,47 +1,14 @@
 import type { z } from 'zod';
 import type { EvidenceRecord } from '@/shared/validation/triage-plan-schema';
 import {
+  buildWeatherFallback,
   GeocodingResponseSchema,
   NwsAlertsResponseSchema,
   OpenMeteoForecastResponseSchema,
+  sanitizeLocation,
+  toWeatherSlug,
   type GeocodedPlace,
 } from './weather-response-schemas';
-
-function sanitizeLocation(location: string): string {
-  return location
-    .replace(/[^a-zA-Z0-9,\s.-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 80);
-}
-
-function toWeatherSlug(value: string): string {
-  const slug = value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return slug || 'loc';
-}
-
-function buildWeatherFallback(location: string, nowIso: string, reason: string): EvidenceRecord {
-  const slug = toWeatherSlug(sanitizeLocation(location));
-  return {
-    claimId: `wx-${slug}`,
-    claimValue: location,
-    sourceId: 'nws-open-meteo',
-    sourceName: 'NWS Alerts & Open-Meteo Weather',
-    sourceUrl: 'https://www.weather.gov/',
-    sourceType: 'UNAVAILABLE_FALLBACK',
-    retrievedAt: nowIso,
-    verificationStatus: 'UNVERIFIED',
-    freshnessStatus: 'UNAVAILABLE',
-    finding: reason,
-    conflicts: [],
-    missingEvidence: [
-      'Live weather alert feed unavailable; verify local radio/NWS alerts directly.',
-    ],
-  };
-}
 
 async function fetchNwsAlerts(
   lat: number,

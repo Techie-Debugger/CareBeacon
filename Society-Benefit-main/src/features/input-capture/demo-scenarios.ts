@@ -1,3 +1,4 @@
+/** DemoScenario exported symbol. */
 export interface DemoScenario {
   readonly id: string;
   readonly label: string;
@@ -7,6 +8,7 @@ export interface DemoScenario {
   readonly locationHint: string;
 }
 
+/** SYNTHETIC_DEMO_SCENARIOS exported symbol. */
 export const SYNTHETIC_DEMO_SCENARIOS: readonly DemoScenario[] = [
   {
     id: 'medical-polypharmacy',

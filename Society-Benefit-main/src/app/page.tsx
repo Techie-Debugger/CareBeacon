@@ -1,6 +1,7 @@
 import { ShieldCheck } from 'lucide-react';
 import { TriageWorkspace } from '@/features/triage-workspace/TriageWorkspace';
 
+/** HomePage exported symbol. */
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">

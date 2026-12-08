@@ -18,7 +18,7 @@ const AUTH_BADGE: Readonly<
   },
   BLOCKED_UNSAFE: {
     label: 'Blocked by Safety Policy',
-    classes: 'border-slate-600 bg-slate-200 text-slate-100',
+    classes: 'border-rose-500/60 bg-rose-950/90 text-rose-100',
   },
 };
 
@@ -30,7 +30,7 @@ function ActionIcon(props: { readonly authorization: ActionItem['authorization']
     return <Ban className="h-4 w-4 text-slate-300" aria-hidden="true" />;
   }
   if (props.authorization === 'REQUIRES_CONFIRMATION') {
-    return <CheckSquare className="h-4 w-4 text-amber-700" aria-hidden="true" />;
+    return <CheckSquare className="h-4 w-4 text-amber-300" aria-hidden="true" />;
   }
   return <Info className="h-4 w-4 text-sky-400" aria-hidden="true" />;
 }
@@ -80,7 +80,7 @@ function ActionStepItem(props: {
       </div>
       <p className="mt-1.5 text-slate-200">{action.guidance}</p>
       {action.blockedReason && (
-        <p className="mt-2 rounded bg-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-100">
+        <p className="mt-2 rounded border border-rose-500/60 bg-rose-950/90 px-2.5 py-1.5 text-xs font-semibold text-rose-100">
           Safety Policy Block: {action.blockedReason}
         </p>
       )}
@@ -95,6 +95,7 @@ function ActionStepItem(props: {
   );
 }
 
+/** ActionChecklistCard exported symbol. */
 export function ActionChecklistCard(props: {
   readonly actions: readonly ActionItem[];
   readonly confirmedIds: readonly string[];

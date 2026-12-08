@@ -167,6 +167,7 @@ function ActionConfirmDialogContent(props: Omit<ActionConfirmDialogProps, 'open'
   );
 }
 
+/** ActionConfirmDialog exported symbol. */
 export function ActionConfirmDialog(props: ActionConfirmDialogProps) {
   if (!props.open) {
     return null;

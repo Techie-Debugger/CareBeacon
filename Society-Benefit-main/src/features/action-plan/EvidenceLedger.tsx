@@ -3,12 +3,12 @@ import type { EvidenceRecord } from '@/shared/validation/triage-plan-schema';
 
 function VerificationIcon(props: { readonly status: EvidenceRecord['verificationStatus'] }) {
   if (props.status === 'VERIFIED') {
-    return <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />;
+    return <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />;
   }
   if (props.status === 'CONFLICTING') {
     return <ShieldAlert className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />;
   }
-  return <ShieldQuestion className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />;
+  return <ShieldQuestion className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />;
 }
 
 function formatRetrievedTimestamp(iso: string): string {
@@ -79,6 +79,7 @@ function EvidenceRecordCard(props: { readonly record: EvidenceRecord }) {
   );
 }
 
+/** EvidenceLedger exported symbol. */
 export function EvidenceLedger(props: { readonly records: readonly EvidenceRecord[] }) {
   if (props.records.length === 0) {
     return (

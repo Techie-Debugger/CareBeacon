@@ -211,6 +211,28 @@ describe('external data source verifiers', () => {
       signal: controller.signal,
     });
     expect(caRes.finding).toContain('Verified coordinates for Toronto');
+
+    const malformedGeoFetch: typeof fetch = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify({ results: 'invalid' }), { status: 200 }));
+    const malformedWeather = await verifyLocationWeather({
+      location: 'Austin, TX',
+      timeoutMs: 1000,
+      nowIso: '2026-11-28T00:00:00.000Z',
+      fetchFn: malformedGeoFetch,
+    });
+    expect(malformedWeather.verificationStatus).toBe('UNVERIFIED');
+
+    const malformedFdaFetch: typeof fetch = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify({ results: 'invalid' }), { status: 200 }));
+    const malformedFda = await verifyMedicationWithOpenFda({
+      drugName: 'Aspirin',
+      timeoutMs: 1000,
+      nowIso: '2026-11-28T00:00:00.000Z',
+      fetchFn: malformedFdaFetch,
+    });
+    expect(malformedFda.verificationStatus).toBe('UNVERIFIED');
   });
 
   it('runs bounded concurrent verification when enabled and skips when disabled', async () => {

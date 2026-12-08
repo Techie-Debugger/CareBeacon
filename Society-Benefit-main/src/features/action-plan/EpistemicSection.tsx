@@ -41,6 +41,7 @@ function isFilterBucket(key: string): key is FilterBucket {
   return key in BUCKET_LABELS;
 }
 
+/** EpistemicSection exported symbol. */
 export function EpistemicSection(props: { readonly items: readonly EpistemicItem[] }) {
   const [filter, setFilter] = useState<FilterBucket>('ALL');
   const visibleItems =

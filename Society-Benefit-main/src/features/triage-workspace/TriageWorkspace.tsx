@@ -163,6 +163,7 @@ function useTriageController() {
   };
 }
 
+/** TriageWorkspace exported symbol. */
 export function TriageWorkspace() {
   const ctrl = useTriageController();
 

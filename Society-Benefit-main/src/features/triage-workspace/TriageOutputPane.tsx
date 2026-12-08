@@ -9,6 +9,7 @@ import {
   type VerifiedActionPlan,
 } from '@/shared/validation/triage-plan-schema';
 
+/** WorkspaceState exported symbol. */
 export type WorkspaceState =
   | { readonly status: 'idle' }
   | { readonly status: 'loading' }
@@ -50,6 +51,7 @@ function extractErrorState(json: unknown): WorkspaceState {
   };
 }
 
+/** executeTriageRequest exported symbol. */
 export async function executeTriageRequest(params: {
   readonly values: TriageFormValues;
   readonly clarifications?: string;
@@ -76,7 +78,7 @@ export async function executeTriageRequest(params: {
     }),
   });
 
-  const json = (await response.json()) as unknown;
+  const json: unknown = await response.json();
   if (!response.ok) {
     return extractErrorState(json);
   }
@@ -159,6 +161,7 @@ function ErrorAlertCard(props: {
   );
 }
 
+/** TriageOutputPane exported symbol. */
 export function TriageOutputPane(props: {
   readonly state: WorkspaceState;
   readonly onRetry: () => void;
